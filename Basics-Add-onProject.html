@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swimming</title>
+    <style>
+      body {
+        background: linear-gradient(
+          25deg,
+          rgb(119, 200, 185) 1.8%,
+          rgb(130, 181, 233) 98.2%
+        );
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      h1 {
+        text-align: center;
+      }
+      h2 {
+        text-align: center;
+      }
+      p {
+        font-size: 18px;
+        text-align: center;
+        line-height: 1.5;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      button {
+        border: 2px solid white;
+        padding: 15px 32px;
+        display: block;
+        font-size: 20px;
+        margin: 0 auto;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+      }
+      button:hover {
+        background-color: rgb(130, 181, 233);
+        cursor: pointer;
+      }
+      .container {
+        max-width: 80%;
+        background: white;
+        display: block;
+        margin: 20px auto;
+        border-radius: 10px;
+        padding: 20px 20px 20px 20px;
+
+        position: relative;
+      }
+      footer {
+        text-align: center;
+        margin: 10px 0;
+        font-size: 18px;
+      }
+      .themeButton {
+        font-size: 10px;
+        background: black;
+        color: white;
+        padding: 5 8px;
+      }
+      .themeButton:hover {
+        background: white;
+        color: black;
+      }
+      .swimming-intro-picture {
+        border-radius: 10px;
+        transition: all 0.3s ease-in;
+      }
+      .swimming-intro-picture:hover {
+        filter: contrast(80%);
+        transform: scale(1.1);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 10px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+      }
+      .grid img {
+        border-radius: 10px;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+      }
+      .grid img:hover {
+        filter: contrast(80%);
+        transform: scale(2);
+        transition: all 0.3s ease-in;
+      }
+      .dark {
+        background: rgb(34, 34, 34);
+        color: rgb(255, 255, 255);
+      }
+      .dark .container {
+        background: rgb(68, 68, 68);
+      }
+      .dark a {
+        color: rgb(119, 200, 185);
+      }
+    </style>
+  </head>
+  <body class="dark">
+    <button class="themeButton">Change theme</button>
+    <div class="container">
+      <h1>Swim as fast as you can</h1>
+      <h2>Best sport in the whole world 🏊</h2>
+      <a href="https://de.wikipedia.org/wiki/Schwimmen" target="_blank">
+        <img
+          src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/993/original/1000_F_300678057_818EzUnBz4wQ9mt4Y746vUILuxgd58k4.jpg?1756552633"
+          alt=""
+          class="swimming-intro-picture"
+        />
+      </a>
+      <div class="grid">
+        <img
+          src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/998/original/OIP.jpeg?1756553303"
+          alt=""
+        />
+        <img
+          src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/997/original/OIP_%282%29.jpeg?1756553285"
+          alt=""
+        />
+        <img
+          src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/996/original/OIP_%281%29.jpeg?1756553278"
+          alt=""
+        />
+        <img
+          src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/999/original/OIP_%283%29.jpeg?1756553702"
+          alt=""
+        />
+      </div>
+      <p>
+        When I was little I loved to swim. I went to swim class and changed the
+        classes really often, but my friends didn't. My parents thought I was a
+        bad swimmer. But one day my teacher asked my Mum if I'm allowed to swim
+        in the team. She was sooo confused. She had no idea about my talent.
+      </p>
+      <a href="https://www.wikihow.com/Swim">Learn to swim</a>
+    </div>
+    <footer>
+      Coded by
+      <a href="https://www.linkedin.com/in/verenahalstrick/" target="_blank"
+        >Verena Halstrick</a
+      >
+    </footer>
+    <script>
+      function changeTheme() {
+        let body = document.querySelector("body");
+
+        // body.classList.toggle("dark");
+        if (body.classList.contains("dark")) {
+          body.classList.remove("dark");
+        } else {
+          body.classList.add("dark");
+        }
+      }
+
+      const themeButton = document.querySelector(".themeButton");
+      themeButton.addEventListener("click", changeTheme);
+    </script>
+    <div class="order-button"></div>
+    <script>
+      function Mail() {
+        let quanty = prompt("Have you swam before?");
+        let name = prompt("What is your name?");
+        let mail = prompt("What is your email?");
+
+        alert(
+          "Thanks " +
+            name +
+            "! We'll be in touch soon with more details. Feel free to contact us if you have any questions"
+        );
+      }
+
+      function toggleTheme() {
+        if (theme === "light") {
+          theme = "dark";
+          document.querySelector("body").classList.add("dark");
+        } else {
+          theme = "light";
+
+          document.querySelector("body").classList.remove("dark");
+        }
+      }
+      let button = document.querySelector(".theme-button");
+      button.addEventListener("click", order);
+
+      let theme = "dark";
+      themeButton.addEventListener("click", toggleTheme);
+    </script>
+  </body>
+</html>
